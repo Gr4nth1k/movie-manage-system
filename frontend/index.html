@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Netflix - Browse movies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <div id="nav"></div>
+
+  <main class="container">
+    <section class="hero">
+  
+      <div class="search-box">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search" type="search" placeholder="Search by title…" autocomplete="off">
+      </div>
+    </section>
+
+    <section class="filters">
+      <select id="genre"><option value="">All genres</option></select>
+      <select id="minRating">
+        <option value="">Any rating</option>
+        <option value="6">6+ rating</option>
+        <option value="7">7+ rating</option>
+        <option value="8">8+ rating</option>
+        <option value="9">9+ rating</option>
+      </select>
+      <select id="sort">
+        <option value="-id">Newest added</option>
+        <option value="-rating">Top rated</option>
+        <option value="-year">Release year (new)</option>
+        <option value="year">Release year (old)</option>
+        <option value="title">Title A–Z</option>
+      </select>
+      <span id="count" class="muted"></span>
+    </section>
+
+    <section id="grid" class="grid"></section>
+
+    <div id="empty" class="empty hidden">
+      <h2>No movies found</h2>
+      <p>Try a different search or clear your filters.</p>
+      <button id="clear" class="btn btn-ghost">Clear filters</button>
+    </div>
+
+    <nav id="pager" class="pager hidden">
+      <button id="prev" class="btn btn-ghost">← Previous</button>
+      <span id="pageInfo"></span>
+      <button id="next" class="btn btn-ghost">Next →</button>
+    </nav>
+  </main>
+
+  <script src="/assets/app.js"></script>
+  <script src="/assets/home.js"></script>
+  <script>
+   
+  </script>
+</body>
+</html>

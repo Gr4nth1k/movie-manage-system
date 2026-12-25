@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Add a movie - Netflix</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div id="nav"></div>
+
+  <main class="container narrow">
+    <a class="back" href="/">← Back to browse</a>
+    <h1 class="page-title">Add a movie</h1>
+
+    <div class="form-layout">
+      <form id="form" class="panel">
+        <label>Title
+          <input name="title" required maxlength="200" placeholder="Inception">
+        </label>
+
+        <div class="row">
+          <label>Genre
+            <input name="genre" list="genres" placeholder="Sci-Fi" autocomplete="off">
+          </label>
+          <datalist id="genres"></datalist>
+          <label>Year
+            <input name="year" type="number" min="1888" max="2100" required placeholder="2010">
+          </label>
+          <label>Rating (0–10)
+            <input name="rating" type="number" min="0" max="10" step="0.1" required placeholder="8.8">
+          </label>
+        </div>
+
+        <label>Poster image link
+          <input name="poster_url" type="url" placeholder="https://…">
+        </label>
+        <p class="hint">Paste the link of any image. Tip: on themoviedb.org open a movie, right-click the poster and choose “Copy image address”.</p>
+
+        <label>Description
+          <textarea name="description" rows="4" placeholder="What is this movie about?"></textarea>
+        </label>
+
+        <div class="form-actions">
+          <a class="btn btn-ghost" href="/">Cancel</a>
+          <button class="btn btn-primary" type="submit">Add movie</button>
+        </div>
+      </form>
+
+      <aside class="preview">
+        <p class="eyebrow">Live preview</p>
+        <div class="card" id="preview"></div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="/assets/app.js"></script>
+  <script>
+    renderNav("");
+
+    const form = $("#form");
+    initForm(form, $("#preview"));
+    loadGenreList($("#genres"));
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const button = form.querySelector("button[type=submit]");
+      button.disabled = true;
+
+      try {
+        const movie = await api("/movies", {
+          method: "POST",
+          body: JSON.stringify(readForm(form)),
+        });
+        location.href = "/movie?id=" + movie.id;
+      } catch (err) {
+        toast(err.message, "error");
+        button.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

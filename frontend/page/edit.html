@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Edit movie - Netflix</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <div id="nav"></div>
+
+  <main class="container narrow">
+    <a class="back" id="back" href="/">← Back</a>
+    <h1 class="page-title">Edit movie</h1>
+
+    <div class="form-layout">
+      <form id="form" class="panel">
+        <label>Title
+          <input name="title" required maxlength="200">
+        </label>
+
+        <div class="row">
+          <label>Genre
+            <input name="genre" list="genres" autocomplete="off">
+          </label>
+          <datalist id="genres"></datalist>
+          <label>Year
+            <input name="year" type="number" min="1888" max="2100" required>
+          </label>
+          <label>Rating (0–10)
+            <input name="rating" type="number" min="0" max="10" step="0.1" required>
+          </label>
+        </div>
+
+        <label>Poster image link
+          <input name="poster_url" type="url" placeholder="https://…">
+        </label>
+        <p class="hint">Paste the link of any image. Leave empty to show the plain gradient poster.</p>
+
+        <label>Description
+          <textarea name="description" rows="4"></textarea>
+        </label>
+
+        <div class="form-actions">
+          <a class="btn btn-ghost" id="cancel" href="/">Cancel</a>
+          <button class="btn btn-primary" type="submit">Save changes</button>
+        </div>
+      </form>
+
+      <aside class="preview">
+        <p class="eyebrow">Live preview</p>
+        <div class="card" id="preview"></div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="/assets/app.js"></script>
+  <script>
+    renderNav("");
+
+    const id = new URLSearchParams(location.search).get("id");
+    const form = $("#form");
+    const backLink = id ? "/movie?id=" + id : "/";
+    $("#back").href = backLink;
+    $("#cancel").href = backLink;
+
+    initForm(form, $("#preview"));
+    loadGenreList($("#genres"));
+
+    async function load() {
+      if (!id) return toast("No movie was selected", "error");
+      try {
+        const movie = await api("/movies/" + id);
+        document.title = "Edit " + movie.title + " — CineVault";
+        fillForm(form, movie);
+      } catch (e) {
+        toast(e.message, "error");
+      }
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const button = form.querySelector("button[type=submit]");
+      button.disabled = true;
+
+      try {
+        await api("/movies/" + id, {
+          method: "PUT",
+          body: JSON.stringify(readForm(form)),
+        });
+        location.href = backLink;
+      } catch (err) {
+        toast(err.message, "error");
+        button.disabled = false;
+      }
+    });
+
+    load();
+  </script>
+</body>
+</html>
