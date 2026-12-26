@@ -28,7 +28,7 @@
         <div class="empty">
           <h2>Movie not found</h2>
           <p>${esc(message)}</p>
-          <a class="btn btn-ghost" href="/">Back to browse</a>
+          <a class="btn btn-ghost" href="../">Back to browse</a>
         </div>`;
     }
 
@@ -45,7 +45,7 @@
         : "";
 
       $("#content").innerHTML = `
-        <a class="back" href="/">← Back to browse</a>
+        <a class="back" href="../">← Back to browse</a>
         <article class="detail">
           <div class="detail-poster">${posterHTML(m)}</div>
           <div class="detail-info">
