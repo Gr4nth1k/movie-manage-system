@@ -73,7 +73,7 @@
         if (!ok) return;
         try {
           await api("/movies/" + m.id, { method: "DELETE" });
-          location.href = "/";
+          location.href = "../";
         } catch (e) {
           toast(e.message, "error");
         }
