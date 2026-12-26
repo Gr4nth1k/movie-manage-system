@@ -1,4 +1,4 @@
-const API_URL = "http://127.0.0.1:8000"; // change to real server address
+const API_URL = "https://movie-system.h444xx.workers.dev/"; // change to real server address
 const $ = (selector) => document.querySelector(selector);
 
 function esc(text) {
