@@ -42,7 +42,7 @@ async function loadMovies() {
 
 function render(movies) {
     $("#grid").innerHTML = movies
-        .map((m) => `<a class="card" href="/movie?id=${m.id}">${cardInner(m)}</a>`)
+        .map((m) => `<a class="card" href="page/movie?id=${m.id}">${cardInner(m)}</a>`)
         .join("");
 
     $("#empty").classList.toggle("hidden", movies.length > 0);
