@@ -11,21 +11,67 @@ function esc(text) {
   }[c]));
 }
 
+// Folder that holds index.html, so links also work on GitHub Pages
+const ROOT = new URL("..", document.currentScript.src).href;
+
+function askPassword(message) {
+  return new Promise((resolve) => {
+    const overlay = document.createElement("div");
+    overlay.className = "modal-overlay";
+    overlay.innerHTML = `
+      <form class="modal">
+        <h3>Password needed</h3>
+        <p>${esc(message)}</p>
+        <label>Password <input type="password" required autocomplete="current-password"></label>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost">Cancel</button>
+          <button type="submit" class="btn btn-primary">Continue</button>
+        </div>
+      </form>
+    `;
+    const input = overlay.querySelector("input");
+    const done = (value) => { overlay.remove(); resolve(value); };
+    overlay.querySelector("form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      done(input.value);
+    });
+    overlay.querySelector("button[type=button]").addEventListener("click", () => done(null));
+    document.body.appendChild(overlay);
+    input.focus();
+  });
+}
+
 async function api(path, options = {}) {
   const url = `${API_URL}${path}`;
 
-  const res = await fetch(url, {
-    ...options,
-    headers: {
-      "Content-Type": "application/json",
-      ...options.headers,
-    },
-  });
+  const isWrite = options.method && options.method !== "GET";
+  let password = sessionStorage.getItem("password");
+  if (isWrite && !password) {
+    password = await askPassword("Enter the password to make changes.");
+    if (!password) throw new Error("Cancelled");
+  }
+
+  let res;
+  while (true) {
+    res = await fetch(url, {
+      ...options,
+      headers: {
+        "Content-Type": "application/json",
+        ...(isWrite ? { Authorization: `Bearer ${password}` } : {}),
+        ...options.headers,
+      },
+    });
+    if (!isWrite || res.status !== 401) break;
+    sessionStorage.removeItem("password");
+    password = await askPassword("Wrong password. Try again.");
+    if (!password) throw new Error("Cancelled");
+  }
+  if (isWrite && res.ok) sessionStorage.setItem("password", password);
 
   const data = await res.json().catch(() => ({}));
 
   if (!res.ok) {
-    throw new Error(data.error || `HTTP Error ${res.status}`);
+    throw new Error((typeof data === "string" ? data : data.error) || `HTTP Error ${res.status}`);
   }
 
   return data;
@@ -36,14 +82,14 @@ function renderNav(active) {
   $("#nav").innerHTML = `
     <header class="nav">
       <div class="nav-inner">
-        <a class="brand" href="/">
+        <a class="brand" href="${ROOT}">
           <span>NETFLIX</span>
         </a>
         <nav class="nav-links">
-          <a class="${active === "browse" ? "active" : ""}" href="/">
+          <a class="${active === "browse" ? "active" : ""}" href="${ROOT}">
             Browse
           </a>
-          <a class="btn btn-primary btn-sm" href="page/add.html">Add movie</a>
+          <a class="btn btn-primary btn-sm" href="${ROOT}page/add.html">Add movie</a>
         </nav>
       </div>
     </header>
