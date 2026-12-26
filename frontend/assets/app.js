@@ -43,7 +43,7 @@ function renderNav(active) {
           <a class="${active === "browse" ? "active" : ""}" href="/">
             Browse
           </a>
-          <a class="btn btn-primary btn-sm" href="add.html">Add movie</a>
+          <a class="btn btn-primary btn-sm" href="page/add.html">Add movie</a>
         </nav>
       </div>
     </header>
