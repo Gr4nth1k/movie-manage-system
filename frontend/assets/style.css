@@ -1,18 +1,13 @@
-/* =========================================
-   CineVault — dark theme
-   Fonts: Bebas Neue (headings) + Inter (text)
-   ========================================= */
-
 :root {
-  --bg: #0a0a0f;
-  --surface: #13131b;
-  --surface-2: #1b1b26;
-  --border: #272736;
-  --text: #f4f4f8;
-  --muted: #9494ab;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f4f4f5;
+  --border: #d4d4d8;
+  --text: #111111;
+  --muted: #52525b;
   --accent: #e11d48;
-  --accent-hover: #f43f5e;
-  --gold: #fbbf24;
+  --accent-hover: #be123c;
+  --gold: #92400e;
   --radius: 3px;
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: "Bebas Neue", Impact, sans-serif;
@@ -25,13 +20,11 @@
 }
 
 html {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 body {
-  background:
-    radial-gradient(1100px 480px at 50% -120px, rgba(225, 29, 72, 0.14), transparent),
-    var(--bg);
+  background: var(--bg);
   color: var(--text);
   font-family: var(--font-body);
   line-height: 1.5;
@@ -75,7 +68,7 @@ img {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(10, 10, 15, 0.75);
+  background: #fff;
   backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border);
 }
@@ -146,7 +139,7 @@ img {
 .btn-danger {
   background: rgba(225, 29, 72, 0.12);
   border-color: rgba(225, 29, 72, 0.4);
-  color: #fb7185;
+  color: #be123c;
 }
 
 
@@ -255,27 +248,27 @@ textarea {
   height: 100%;
   display: grid;
   place-items: center;
-  background: linear-gradient(145deg, #2a1020, #12121c 60%, #1c0b16);
+  background: #f4f4f5;
 }
 
 .poster-fallback span {
   font-family: var(--font-display);
   font-size: 5rem;
-  color: rgba(255, 255, 255, 0.2);
+  color: rgba(0, 0, 0, 0.25);
 }
 
 .badge {
   position: absolute;
   top: 10px;
   right: 10px;
-  background: rgba(10, 10, 15, 0.8);
+  background: #fff;
   backdrop-filter: blur(6px);
   color: var(--gold);
   font-weight: 700;
   font-size: 0.8rem;
   padding: 4px 10px;
   border-radius: 3px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border);
 }
 
 .card-body {
@@ -298,7 +291,7 @@ textarea {
 /* loading skeleton */
 .skeleton .poster,
 .skeleton .line {
-  background: linear-gradient(90deg, var(--surface-2) 25%, #242433 50%, var(--surface-2) 75%);
+  background: linear-gradient(90deg, var(--surface-2) 25%, #e4e4e7 50%, var(--surface-2) 75%);
   background-size: 200% 100%;
   animation: shimmer 1.3s infinite;
 }
@@ -352,8 +345,7 @@ textarea {
   z-index: 0;
   background-size: cover;
   background-position: center;
-  filter: blur(50px) brightness(0.28) saturate(1.2);
-  transform: scale(1.15);
+  display: none;
 }
 
 .back {
@@ -379,8 +371,7 @@ textarea {
   overflow: hidden;
   border: 1px solid var(--border);
   background: var(--surface-2);
-  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6);
-}
+  }
 
 .detail-poster img {
   width: 100%;
@@ -397,8 +388,8 @@ textarea {
 .chip {
   padding: 5px 14px;
   border-radius: 3px;
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #fff;
+  border: 1px solid var(--border);
   font-size: 0.82rem;
   font-weight: 500;
 }
@@ -430,7 +421,7 @@ textarea {
 
 .desc {
   max-width: 62ch;
-  color: #cfcfe0;
+  color: #27272a;
   font-size: 1.05rem;
   margin-bottom: 22px;
 }
@@ -476,7 +467,7 @@ label {
   gap: 8px;
   font-size: 0.88rem;
   font-weight: 600;
-  color: #cfcfe0;
+  color: #27272a;
 }
 
 .row {
@@ -519,7 +510,7 @@ label {
   padding: 13px 22px;
   border-radius: 12px;
   font-weight: 500;
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
   transition: 0.3s;
 }
 
@@ -534,7 +525,7 @@ label {
 
 .toast.error {
   border-color: rgba(225, 29, 72, 0.6);
-  color: #fda4af;
+  color: #be123c;
 }
 
 .modal-overlay {
@@ -544,7 +535,7 @@ label {
   padding: 20px;
   display: grid;
   place-items: center;
-  background: rgba(0, 0, 0, 0.65);
+  background: rgba(0, 0, 0, 0.35);
   backdrop-filter: blur(4px);
 }
 
@@ -607,4 +598,12 @@ label {
   .hero {
     padding-top: 44px;
   }
+}
+
+@media print {
+  .nav { position: static; }
+  .btn-primary,
+  .btn-danger { background: #fff; color: #000; border-color: #000; }
+  .toast,
+  .modal-overlay { display: none; }
 }
